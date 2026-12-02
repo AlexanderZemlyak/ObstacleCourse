@@ -51,7 +51,6 @@ public class RaceTimer : MonoBehaviour
         m_StartTime = Time.time;
         elapsed = 0f;
         state = RaceState.Running;
-        Debug.Log("[RaceTimer] Старт таймера");
         raceStarted?.Invoke();
     }
 
@@ -61,7 +60,6 @@ public class RaceTimer : MonoBehaviour
             return;
 
         m_Splits.Add(new KeyValuePair<string, float>(label, elapsed));
-        Debug.Log($"[RaceTimer] {label}: {FormatTime(elapsed)}");
         splitRecorded?.Invoke(label, elapsed);
     }
 
@@ -72,7 +70,6 @@ public class RaceTimer : MonoBehaviour
 
         lastResult = elapsed;
         state = RaceState.Finished;
-        Debug.Log($"[RaceTimer] Финиш: {FormatTime(lastResult)}");
         raceFinished?.Invoke(lastResult);
     }
 
@@ -80,6 +77,7 @@ public class RaceTimer : MonoBehaviour
     {
         state = RaceState.Idle;
         elapsed = 0f;
+        lastResult = 0f;
         m_Splits.Clear();
     }
 

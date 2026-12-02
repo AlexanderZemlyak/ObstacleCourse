@@ -13,7 +13,6 @@ public class CheckpointTrigger : MonoBehaviour
 
     public Kind kind = Kind.Checkpoint;
 
-    [Tooltip("Название чекпоинта")]
     public string label = "Чекпоинт";
 
     void OnTriggerEnter(Collider other)
