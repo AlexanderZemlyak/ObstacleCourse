@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Movement;
+using UnityEngine.XR;
+
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -20,6 +22,10 @@ public class SettingsMenuController : MonoBehaviour
     public TwoHandedGrabMoveProvider twoHandedGrabMoveProvider;
 
     public MusicController music;
+
+    public Canvas canvas;
+
+    private bool primaryPressed = false;
 
     public Slider moveSpeedSlider;
     public Slider musicVolumeSlider;
@@ -58,6 +64,23 @@ public class SettingsMenuController : MonoBehaviour
 
         if (quitButton != null)
             quitButton.onClick.AddListener(QuitGame);
+    }
+
+    private void Update()
+    {
+        InputDevice device = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
+        
+        if (!device.isValid)
+            return;
+
+        if (device.TryGetFeatureValue(CommonUsages.primaryButton, out bool pressed))
+        {
+            if (pressed && !primaryPressed)
+            {
+                canvas.enabled = !canvas.enabled;
+            }
+            primaryPressed = pressed;
+        }
     }
 
     public void OnMoveSpeedChanged(float value)

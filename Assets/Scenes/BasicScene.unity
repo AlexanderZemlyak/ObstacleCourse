@@ -11633,6 +11633,7 @@ MonoBehaviour:
   - {fileID: 441087509}
   twoHandedGrabMoveProvider: {fileID: 441087507}
   music: {fileID: 1503876146}
+  canvas: {fileID: 1503876141}
   moveSpeedSlider: {fileID: 1150450159}
   musicVolumeSlider: {fileID: 547680763}
   resetTimerButton: {fileID: 219056502}
